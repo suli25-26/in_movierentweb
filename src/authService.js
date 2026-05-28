@@ -5,7 +5,7 @@ function register() {}
 
 function login(user) {
     const url = host + 'login'
-    fetch(url, {
+    return fetch(url, {
         method: 'post',
         body: JSON.stringify(user),
         headers: {
@@ -14,7 +14,8 @@ function login(user) {
     })
     .then(respone => respone.json())
     .then(result => {
-        console.log(result)
+        // console.log(result)
+        return result
     })
     .catch(err => console.error(err))
 }

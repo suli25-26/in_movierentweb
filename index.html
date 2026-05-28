@@ -12,7 +12,24 @@
     <p>
       Sip generated project
     </p>
-    <button id="loginButton" class="btn btn-primary">Belépés</button>
+
+    <form id="loginForm">
+      <div>
+        <label for="name" class="form-label">Felhasználónév</label>
+        <input type="text" class="form-control"
+        id="name">
+      </div>
+      <div>
+        <label for="password" class="form-label">Jelszó</label>
+        <input type="text" class="form-control"
+        id="password">
+      </div>
+      <button 
+      type="submit"
+      id="loginButton" class="btn btn-primary mt-3">Belépés</button>
+    </form>
+
+    
   </div>
     
     <script type="module" src="src/app.js"></script>
