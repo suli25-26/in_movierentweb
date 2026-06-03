@@ -4,6 +4,87 @@ import './style.css'
 
 import { getMovies, createMovie } from './apiServerice.js'
 
+const doc = {
+    modalbox: document.querySelector('#modalbox'),
+    modal: document.querySelector('.modal'),
+    modalBackdrop: document.querySelector('.modal-backdrop'),
+    addButton: document.querySelector('#addButton'),
+    closeButton: document.querySelectorAll('.closeButton'),
+    movieForm: document.querySelector('#movieForm'),
+    exitButton: document.querySelector('#exitButton')
+}
+
+const modalState = {
+    _show: false,
+    get show() {
+        return this._show
+    },
+    set show(value) {
+        this._show = value
+        //renderelés
+        renderModal()
+    }
+}
+
+doc.addButton.addEventListener('click', () => {
+    console.log('start adding...')
+    startAddMovie()
+})
+
+for (let i = 0; i < 2; i++) {
+    doc.closeButton[i].addEventListener('click', () => {
+        console.log('bezárás...')
+        modalState.show = false
+    })
+}
+
+doc.movieForm.addEventListener('submit', (e) => {
+    e.preventDefault()
+    console.log('űrlap feldolgozása...')
+    const formData = new FormData(e.target)
+
+    const movie = {
+        title: formData.get('title'),
+        director: formData.get('director'),
+        releaseYear: formData.get('releaseYear')
+    }
+    const res = createMovie(movie)
+    console.log(res)
+})
+
+doc.exitButton.addEventListener('click', () => {
+    startExit()
+})
+
+function startExit() {
+    console.log('Kilépés...')
+    localStorage.removeItem('token')
+    window.location.href = 'index.html'
+}
+
+function startAddMovie() {
+    modalState.show = true
+}
+
+function renderModal() {
+    if (modalState.show) {
+        doc.modalbox.classList.add('d-block')
+        doc.modal.classList.add('d-block')
+        setTimeout(() => {
+            doc.modal.classList.add('show')
+        }, 10)
+        doc.modalBackdrop.classList.add('show')
+        doc.modalBackdrop.classList.add('d-block')
+    } else {
+        doc.modal.classList.remove('show')
+        doc.modalBackdrop.classList.remove('show')
+        setTimeout(() => {
+            doc.modal.classList.remove('d-block')
+            doc.modalbox.classList.remove('d-block')
+            doc.modalBackdrop.classList.remove('d-block')
+        }, 150)
+    }
+}
 
 function startGetMovies() {
     getMovies().then(res => {

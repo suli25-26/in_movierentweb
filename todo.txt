@@ -1,7 +1,5 @@
-TODO: A vite.config.js fájlba a movies.html
-TODO: Filmek felvétele
+TODO: Filmek renderelése
 TODO: Sikertelen bejlentkezésnél Sweetalert
-TODO: Kilépés
 TODO: Regisztráció
 TODO: Filmek frissítés
 TODO: Filmek törlése
