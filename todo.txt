@@ -1,6 +1,4 @@
-TODO: Filmek renderelése
 TODO: Sikertelen bejlentkezésnél Sweetalert
 TODO: Regisztráció
 TODO: Filmek frissítés
 TODO: Filmek törlése
-  

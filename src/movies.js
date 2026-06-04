@@ -11,7 +11,8 @@ const doc = {
     addButton: document.querySelector('#addButton'),
     closeButton: document.querySelectorAll('.closeButton'),
     movieForm: document.querySelector('#movieForm'),
-    exitButton: document.querySelector('#exitButton')
+    exitButton: document.querySelector('#exitButton'),
+    moviesTbody: document.querySelector('#movies-tbody')
 }
 
 const modalState = {
@@ -40,6 +41,14 @@ for (let i = 0; i < 2; i++) {
 
 doc.movieForm.addEventListener('submit', (e) => {
     e.preventDefault()
+    startSaveMovie(e)
+})
+
+doc.exitButton.addEventListener('click', () => {
+    startExit()
+})
+
+function startSaveMovie(e) {
     console.log('űrlap feldolgozása...')
     const formData = new FormData(e.target)
 
@@ -50,11 +59,9 @@ doc.movieForm.addEventListener('submit', (e) => {
     }
     const res = createMovie(movie)
     console.log(res)
-})
+    startGetMovies()
 
-doc.exitButton.addEventListener('click', () => {
-    startExit()
-})
+}
 
 function startExit() {
     console.log('Kilépés...')
@@ -89,7 +96,22 @@ function renderModal() {
 function startGetMovies() {
     getMovies().then(res => {
         console.log(res)
+        renderMovies(res.data)
     });
+}
+
+function renderMovies(movies) {
+    const rows = movies.map((movie) => {
+        return `
+            <tr>
+                <td>${movie.id}</td>
+                <td>${movie.title}</td>
+                <td>${movie.director}</td>
+                <td>${movie.releaseYear}</td>
+            </tr>
+        `
+    }).join('')
+    doc.moviesTbody.innerHTML = rows
 }
 
 startGetMovies()
